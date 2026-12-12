@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       osChoice:
-        description: 'Pilih Versi OS Environment'
+        description: 'Pilih Versi OS / Game Environment'
         required: true
         type: choice
         default: 'windows-2022'
@@ -23,6 +23,25 @@ on:
           - macos-26
           - macos-15-intel
           - macos-latest
+          - minecraft-1.21.11
+          - minecraft-1.21.10
+          - minecraft-1.21.9
+          - minecraft-1.21.8
+          - minecraft-1.21.7
+          - minecraft-1.21.6
+          - minecraft-1.21.5
+          - minecraft-1.21.4
+          - minecraft-1.21.3
+          - minecraft-1.21.2
+          - minecraft-1.21.1
+          - minecraft-1.20.6
+          - minecraft-1.20.4
+          - minecraft-1.20.1
+          - minecraft-1.19.4
+          - minecraft-1.18.2
+          - minecraft-1.16.5
+          - minecraft-1.12.2
+          - minecraft-1.8.9
       customUsername:
         description: 'Username Akses (Opsional - Default: Rising2879)'
         required: false
@@ -34,7 +53,7 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-mate') && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2022') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'windows-2022') == 'tiny11' && 'ubuntu-22.04') || (((github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'windows-2022') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'windows-2022') }}
     timeout-minutes: 360
 
     steps:
@@ -78,8 +97,8 @@ jobs:
             exit 1
           }
 
-      - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' }}
+      - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11 / Games)
+        if: ${{ startsWith(github.event.inputs.osChoice || 'windows-2022', 'ubuntu') || (github.event.inputs.osChoice || 'windows-2022') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'windows-2022', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'windows-2022', 'game-') }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'Rising2879' }}
